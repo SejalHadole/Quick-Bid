@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Organisation Profile{% endblock %}
+{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
+
+{% block content %}
+<h2>Welcome to Quick Bid System</h2>
+
+<p>
+This platform helps organizations create tenders and vendors submit bids.
+</p>
+
+<h2>Create Tender</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Title -->
+    <p>
+        {{ form.title.label_tag }}<br>
+        {{ form.title }}
+    </p>
+
+    <!-- Description -->
+    <p>
+        {{ form.description.label_tag }}<br>
+        {{ form.description }}
+    </p>
+
+    <!-- ✅ Category Dropdown -->
+    <p>
+        <label>Category:</label><br>
+        <select name="category" id="category-select">
+            {% for value, label in form.category.field.choices %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <!-- ✅ Other Category (hidden initially) -->
+    <p id="other-category-div" style="display:none;">
+        <label>Other Category:</label><br>
+        <input type="text" name="other_category">
+    </p>
+
+    <p>
+    <label>Requirement Details (PDF):</label><br>
+    <input type="file" name="requirement_document">
+    </p>
+
+    <!-- Rest fields -->
+    <p>
+        {{ form.quantity.label_tag }}<br>
+        {{ form.quantity }}
+    </p>
+
+    <p>
+    <label>Street / Landmark:</label><br>
+    {{ form.street }}
+    </p>
+
+    <p>
+        <label>Town / Area:</label><br>
+        {{ form.town }}
+    </p>
+
+    <p>
+        <label>City:</label><br>
+        {{ form.city }}
+    </p>
+
+    <p>
+        <label>State:</label><br>
+        {{ form.state }}
+    </p>
+
+    <p>
+        <label>Country:</label><br>
+        {{ form.country }}
+    </p>
+
+    <p>
+        <label>Pincode:</label><br>
+        {{ form.pincode }}
+    </p>
+
+    <p>
+        {{ form.expected_delivery.label_tag }}<br>
+        {{ form.expected_delivery }}
+    </p>
+
+    <p>
+        {{ form.tender_open_date.label_tag }}<br>
+        {{ form.tender_open_date }}
+    </p>
+
+    <p>
+        {{ form.submission_deadline.label_tag }}<br>
+        {{ form.submission_deadline }}
+    </p>
+
+    <button type="submit">Save Tender</button>
+</form>
+
+<!-- ✅ JavaScript for dynamic field -->
+<script>
+document.getElementById("category-select").addEventListener("change", function () {
+    let otherDiv = document.getElementById("other-category-div");
+
+    if (this.value === "OTHER") {
+        otherDiv.style.display = "block";
+    } else {
+        otherDiv.style.display = "none";
+    }
+});
+</script>
+
+{% endblock %}
