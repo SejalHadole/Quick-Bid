@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Organisation Profile{% endblock %}
+{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
+
+{% block content %}
+<h2>Organisation Profile</h2>
+
+<p><strong>Name:</strong> {{ organisation.organisation_name }}</p>
+<p><strong>Organisation Type:</strong> {{ organisation.organisation_type }}</p>
+<p><strong>Phone:</strong> {{ organisation.phone }}</p>
+<p><strong>State:</strong> {{ organisation.state }}</p>
+<p><strong>Department:</strong> {{ organisation.department }}</p>
+
+{% endblock %}
