@@ -1,0 +1,176 @@
+/* 🌐 Global */
+body {
+    background: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🧱 Layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 📌 Sidebar */
+.sidebar {
+    width: 240px;
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h4 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #334155;
+    color: white;
+}
+
+/* 🧾 Main Content */
+.main-content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* 🧾 Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* 📊 Tables */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    color: #1e293b;
+}
+
+.table td, .table th {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* 🎯 Buttons */
+.btn {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 6px 14px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Custom Colors */
+.btn-primary {
+    background: #3b82f6;
+    border: none;
+}
+
+.btn-warning {
+    background: #f59e0b;
+    border: none;
+}
+
+.btn-danger {
+    background: #ef4444;
+    border: none;
+}
+
+.btn-success {
+    background: #22c55e;
+    border: none;
+}
+
+/* 🏷️ Badges */
+.badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* 📝 Forms */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+input, textarea, select {
+    border-radius: 8px !important;
+    padding: 8px !important;
+    border: 1px solid #ddd !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: none !important;
+}
+
+/* 📄 Headings */
+h2, h3, h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* 🧍 Profile Page */
+.profile-card {
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+
+.profile-card img {
+    width: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* 📌 Complaint Form */
+textarea {
+    min-height: 120px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}

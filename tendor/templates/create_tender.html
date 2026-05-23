@@ -1,110 +1,135 @@
-{% extends "base.html" %}
+{% extends "organisation_base.html" %}
 
 {% block title %}Organisation Profile{% endblock %}
-{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
 
-{% block content %}
-<h2>Welcome to Quick Bid System</h2>
+{% block dashboard_content %}
 
-<p>
-This platform helps organizations create tenders and vendors submit bids.
-</p>
+<div class="topbar">
+    <h4>Create Tender</h4>
+</div>
 
-<h2>Create Tender</h2>
+<div class="card mt-4 p-4">
 
 <form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
 
-    <!-- Title -->
-    <p>
-        {{ form.title.label_tag }}<br>
-        {{ form.title }}
-    </p>
+    <div class="row">
 
-    <!-- Description -->
-    <p>
-        {{ form.description.label_tag }}<br>
-        {{ form.description }}
-    </p>
+        <!-- LEFT COLUMN -->
+        <div class="col-md-6">
 
-    <!-- ✅ Category Dropdown -->
-    <p>
-        <label>Category:</label><br>
-        <select name="category" id="category-select">
-            {% for value, label in form.category.field.choices %}
-                <option value="{{ value }}">{{ label }}</option>
-            {% endfor %}
-        </select>
-    </p>
+            <div class="mb-3">
+                <label>Title</label>
+                {{ form.title }}
+            </div>
 
-    <!-- ✅ Other Category (hidden initially) -->
-    <p id="other-category-div" style="display:none;">
-        <label>Other Category:</label><br>
-        <input type="text" name="other_category">
-    </p>
+            <div class="mb-3">
+                <label>Description</label>
+                {{ form.description }}
+            </div>
 
-    <p>
-    <label>Requirement Details (PDF):</label><br>
-    <input type="file" name="requirement_document">
-    </p>
+            <div class="mb-3">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
 
-    <!-- Rest fields -->
-    <p>
-        {{ form.quantity.label_tag }}<br>
-        {{ form.quantity }}
-    </p>
+            <div class="mb-3" id="other-category-div" style="display:none;">
+                <label>Other Category</label>
+                {{ form.other_category }}
+            </div>
 
-    <p>
-    <label>Street / Landmark:</label><br>
-    {{ form.street }}
-    </p>
+            <div class="mb-3">
+                <label>Requirement Document</label>
+                {{ form.requirement_document }}
+            </div>
 
-    <p>
-        <label>Town / Area:</label><br>
-        {{ form.town }}
-    </p>
+            <div class="mb-3">
+                <label>Quantity</label>
+                {{ form.quantity }}
+            </div>
 
-    <p>
-        <label>City:</label><br>
-        {{ form.city }}
-    </p>
+        </div>
 
-    <p>
-        <label>State:</label><br>
-        {{ form.state }}
-    </p>
+        <!-- RIGHT COLUMN -->
+        <div class="col-md-6">
 
-    <p>
-        <label>Country:</label><br>
-        {{ form.country }}
-    </p>
+            <div class="mb-3">
+                <label>Street / Landmark</label>
+                {{ form.street }}
+            </div>
 
-    <p>
-        <label>Pincode:</label><br>
-        {{ form.pincode }}
-    </p>
+            <div class="mb-3">
+                <label>Town / Area</label>
+                {{ form.town }}
+            </div>
 
-    <p>
-        {{ form.expected_delivery.label_tag }}<br>
-        {{ form.expected_delivery }}
-    </p>
+            <div class="mb-3">
+                <label>City</label>
+                {{ form.city }}
+            </div>
 
-    <p>
-        {{ form.tender_open_date.label_tag }}<br>
-        {{ form.tender_open_date }}
-    </p>
+            <div class="mb-3">
+                <label>State</label>
+                {{ form.state }}
+            </div>
 
-    <p>
-        {{ form.submission_deadline.label_tag }}<br>
-        {{ form.submission_deadline }}
-    </p>
+            <div class="mb-3">
+                <label>Country</label>
+                {{ form.country }}
+            </div>
 
-    <button type="submit">Save Tender</button>
+            <div class="mb-3">
+                <label>Pincode</label>
+                {{ form.pincode }}
+            </div>
+
+            <div class="mb-3">
+
+                <label>Select Opening Type:</label><br>
+
+                <input type="radio" name="opening_type" value="now" checked onclick="toggleCustom(false)">
+                 Start Now
+
+                <input type="radio" name="opening_type" value="custom" onclick="toggleCustom(true)">
+                 Custom Date
+
+
+                <br><br>
+
+                <div id="custom_date_div" style="display:none;">
+                    <label>Select Opening Date:</label>
+                    <input type="datetime-local" id="opening_date" name="tender_open_date">
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label>Bid Submission Deadline</label>
+                {{ form.submission_deadline }}
+            </div>
+
+             <div class="mb-3">
+                <label>Expected Delivery</label>
+                {{ form.expected_delivery }}
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="mt-3 text-end">
+        <button type="submit" class="btn btn-success">Save Tender</button>
+    </div>
+
 </form>
 
-<!-- ✅ JavaScript for dynamic field -->
+</div>
+
+<!-- JS -->
 <script>
-document.getElementById("category-select").addEventListener("change", function () {
+document.getElementById("id_category").addEventListener("change", function () {
     let otherDiv = document.getElementById("other-category-div");
 
     if (this.value === "OTHER") {
@@ -113,6 +138,33 @@ document.getElementById("category-select").addEventListener("change", function (
         otherDiv.style.display = "none";
     }
 });
-</script>
 
+
+function toggleCustom(show) {
+    document.getElementById("custom_date_div").style.display = show ? "block" : "none";
+}
+
+document.querySelector("form").addEventListener("submit", function() {
+    let type = document.querySelector('input[name="opening_type"]:checked').value;
+
+    if (type === "now") {
+        let now = new Date();
+
+        now.setMinutes(now.getMinutes() + 1);
+
+        // Convert to local datetime format (IMPORTANT FIX)
+        let year = now.getFullYear();
+        let month = String(now.getMonth() + 1).padStart(2, '0');
+        let day = String(now.getDate()).padStart(2, '0');
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+
+        let formatted = `${year}-${month}-${day}T${hours}:${minutes}`;
+
+        // ✅ Set value directly
+        document.getElementById("opening_date").value = formatted;
+    }
+});
+
+</script>
 {% endblock %}

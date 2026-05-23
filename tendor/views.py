@@ -11,7 +11,7 @@ from vendor.models import Vendor
 from organization.models import Organisation
 from django.contrib import messages
 from .services import process_expired_tenders
-
+from datetime import datetime, timedelta
 
 
 # Create your views here.
@@ -30,6 +30,9 @@ def create_tender(request):
         if form.is_valid():
             tender = form.save(commit=False)
 
+            print("FILES:", request.FILES)
+            print("ERRORS:", form.errors)
+
             # ✅ Assign organisation & default status
             tender.organisation = organisation
             tender.status = "OPEN"
@@ -38,10 +41,25 @@ def create_tender(request):
             category = form.cleaned_data.get("category")
             other_category = form.cleaned_data.get("other_category")
 
-            if category == "OTHER" and other_category:
-                tender.category = other_category
+            if category == "OTHER":
+                tender.category = "OTHER"  # 👈 FIX
+                tender.other_category = other_category
             else:
                 tender.category = category
+                tender.other_category = None
+
+            opening_date = request.POST.get("tender_open_date")
+
+            if opening_date:
+                opening_date = datetime.fromisoformat(opening_date)
+                opening_date = timezone.make_aware(opening_date)
+
+                if opening_date <= timezone.now():
+                    opening_date = timezone.now() + timedelta(minutes=1)
+
+                tender.tender_open_date = opening_date
+            else:
+                tender.tender_open_date = timezone.now() + timedelta(minutes=1)
 
             tender.save()
 
@@ -77,6 +95,7 @@ def edit_tender(request, tender_id):
 
 
 @login_required
+@role_required(role='organization')
 def tender_list(request):
 
     # 🔥 Auto process expired tenders
@@ -114,6 +133,10 @@ def tender_list(request):
     # ✅ Get categories for filter UI
     categories = Tender.objects.values_list('category', flat=True).distinct()
 
+    # Attach bid count
+    for tender in tenders:
+        tender.bid_count = Bid.objects.filter(tender=tender).count()
+
     return render(request, "tenders_list.html", {
         "tenders": tenders,
         "categories": categories
@@ -126,3 +149,34 @@ def tender_detail(request, tender_id):
     return render(request, "tender_detail.html", {
         "tender": tender
     })
+
+
+@login_required
+@role_required(role='organization')
+def extend_deadline(request, tender_id):
+    organisation = Organisation.objects.get(user=request.user)
+    tender = Tender.objects.get(id=tender_id, organisation=organisation)
+
+    if Bid.objects.filter(tender=tender).exists():
+        return HttpResponse("Cannot extend deadline")
+
+    if request.method == "POST":
+        new_deadline = request.POST.get("deadline")
+
+        print("Received:", new_deadline)
+
+        if new_deadline:
+            try:
+                parsed_date = datetime.fromisoformat(new_deadline)
+                print("Parsed:", parsed_date)
+
+                tender.submission_deadline = parsed_date
+                tender.status= "OPEN"
+                tender.save()
+
+                print("Saved:", tender.submission_deadline)
+
+            except Exception as e:
+                return HttpResponse(f"Error: {e}")
+
+    return redirect('tenders_list')

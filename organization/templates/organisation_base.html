@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block navbar %}{% endblock %}  <!-- remove top navbar -->
+
+{% block content %}
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    {% include "organisation_navbar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        {% block dashboard_content %}
+        {% endblock %}
+    </div>
+
+</div>
+{% endblock %}

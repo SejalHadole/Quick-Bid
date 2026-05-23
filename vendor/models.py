@@ -3,7 +3,6 @@ from django.conf import settings
 
 
 class Vendor(models.Model):
-
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -14,11 +13,11 @@ class Vendor(models.Model):
 
     company_name = models.CharField(max_length=255)
 
-    experience_years = models.IntegerField(null=True, blank=True)
+    experience_years = models.CharField(max_length=50, null=True, blank=True)
 
     rating = models.FloatField(default=0)
 
-    phone = models.CharField(max_length=15)
+    phone = models.CharField(max_length=10)
 
     email = models.EmailField()
 
@@ -45,3 +44,6 @@ from django.conf import settings
 def create_vendor_profile(sender, instance, created, **kwargs):
     if created and instance.role == "vendor":
         Vendor.objects.create(user=instance)
+
+
+

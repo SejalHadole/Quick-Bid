@@ -42,34 +42,30 @@ def registration_view(request):
 
 # Login View
 def login_view(request):
-    if request.method == "POST":
 
+    if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
 
         user = authenticate(request, username=username, password=password)
 
         if user is not None:
-
             login(request, user)
 
-            if user.role == "vendor":
-                return redirect("vendor_dashboard")
-
-            elif user.role == "organization":
+            if user.role == "organization":
                 return redirect("organization_dashboard")
-
+            elif user.role == "vendor":
+                return redirect("vendor_dashboard")
             elif user.role == "controller":
                 return redirect("controller_dashboard")
 
         else:
-            messages.error(request, "Invalid Username or Password")
+            messages.error(request, "Invalid username or password")
 
-    return render(request, "login.html")
-
+    return render(request, "home.html")
 
 # Logout View
 def logout_view(request):
     logout(request)
-    return redirect("login")
+    return redirect("home")
 

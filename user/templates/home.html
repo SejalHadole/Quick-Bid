@@ -1,41 +1,89 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %}
-Home
-{% endblock %}
-
-{% block extra_css %}
-<link href="  static/css/style.css " rel="stylesheet">
-{% endblock %}
+{% block title %}Home | QuickBid{% endblock %}
 
 {% block content %}
 
-<!-- Hero Section -->
-    <section class="hero">
-        <h1>Smart Tender Bidding Platform</h1>
-        <p>Connecting organizations and vendors seamlessly</p>
-        <a href="#" class="hero-btn">Explore Tenders</a>
-    </section>
+<!-- HERO SECTION -->
+<section class="hero-section text-center d-flex align-items-center"
+         style="background-image: url('{% static 'image/heroSectionImage.png' %}')">
+    <div class="container hero-content ">
+        <h2 class="display-4 fw-bold">Smart Tender Management System</h2>
+        <p class="lead">Connect Organizations with Vendors Seamlessly</p>
+        <a href="{% url 'home' %}#login-section" class="btn btn-primary mt-3">Get Started</a>
+    </div>
+</section>
 
-    <!-- Features -->
-    <section class="features">
-        <div class="card">
-            <h3>Post Tenders</h3>
-            <p>Organizations can easily create and manage tenders.</p>
-        </div>
-        <div class="card">
-            <h3>Bid Easily</h3>
-            <p>Vendors can apply bids in a few simple steps.</p>
-        </div>
-        <div class="card">
-            <h3>Transparent Process</h3>
-            <p>Fair and secure bidding with clear evaluation.</p>
-        </div>
-    </section>
+<!-- FEATURES -->
+<section class="features-section py-5">
+    <div class="container text-center">
+        <h3 class="mb-5">Why Choose QuickBid?</h3>
+        <div class="row">
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 QuickBid. All rights reserved.</p>
-    </footer>
+            <div class="col-md-4">
+                <div class="feature-card p-4">
+                    <h4>📄 Easy Tender Creation</h4>
+                    <p>Create and manage tenders efficiently with document uploads.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card p-4">
+                    <h4>⚖️ Transparent Bidding</h4>
+                    <p>Fair and structured bidding system for vendors.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card p-4">
+                    <h4>🛡️ Complaint Management</h4>
+                    <p>Smart complaint system with automated user blocking.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section py-5 text-white">
+    <div class="container text-center">
+        <h2 class="mb-5">How It Works</h2>
+        <div class="row">
+
+            <div class="col-md-3">
+                <h5>1. Register</h5>
+                <p>Create your account as Vendor or Organization</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>2. Create Tender</h5>
+                <p>Organizations post requirements</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>3. Submit Bid</h5>
+                <p>Vendors apply with competitive pricing</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>4. Award & Deliver</h5>
+                <p>Best bid gets selected</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="login-section" class="login-section py-5">
+{% include 'login.html'%}
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center text-white py-3">
+    <p>© 2026 QuickBid System | All Rights Reserved</p>
+</footer>
 
 {% endblock %}

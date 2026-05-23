@@ -1,0 +1,86 @@
+{% extends "controller_base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow p-4">
+
+<h3>Complaint Details</h3>
+<hr>
+
+<p><strong>Complained By:</strong> {{ complaint.user.username }}</p>
+
+<p><strong>Against Type:</strong> {{ complaint.complaint_type }}</p>
+
+<p><strong>Against Name:</strong>
+{% if complaint.vendor %}
+    {{ complaint.vendor.company_name }}
+{% else %}
+    {{ complaint.organisation.organisation_name }}
+{% endif %}
+</p>
+
+<p><strong>Reason:</strong> {{ complaint.reason }}</p>
+
+<p><strong>Date:</strong> {{ complaint.created_at }}</p>
+
+<p><strong>Total Complaints:</strong> {{ total_count }}</p>
+
+<p><strong>Status:</strong>
+{% if total_count >= 3 %}
+    <span class="badge bg-danger">Blocked</span>
+{% else %}
+    <span class="badge bg-success">Active</span>
+{% endif %}
+</p>
+
+{% if complaint.proof %}
+<p>
+    <strong>Proof:</strong><br>
+    <a href="{{ complaint.proof.url }}" class="btn btn-success btn-sm">View File</a>
+</p>
+{% endif %}
+
+<a href="{% url 'controller_dashboard' %}" class="btn btn-secondary mt-3">
+    Back
+</a>
+
+</div>
+
+
+<!-- 🔥 ALL COMPLAINTS HISTORY -->
+<div class="card shadow p-4 mt-4">
+
+<h4>All Complaints ({{ total_count }})</h4>
+<hr>
+
+{% for c in all_complaints %}
+
+<div class="border rounded p-3 mb-2
+    {% if forloop.first %}bg-light{% endif %}">
+
+    <p><strong>Complained By:</strong> {{ c.user.username }}</p>
+
+    <p><strong>Reason:</strong> {{ c.reason }}</p>
+
+    <p><strong>Date:</strong> {{ c.created_at }}</p>
+
+    {% if c.proof %}
+        <a href="{{ c.proof.url }}" class="btn btn-outline-primary btn-sm">
+            View Proof
+        </a>
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<p>No complaints found.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

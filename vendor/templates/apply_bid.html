@@ -1,14 +1,8 @@
-{% extends "base.html" %}
+{% extends "vendor_base.html" %}
 
-{% block title %}Vendor Dashboard{% endblock %}
+{% block vendor_content %}
 
-{% block navbar %}
-{% include 'vendor_navbar.html' %}
-{% endblock %}
-
-{% block content %}
-
-<h2>Apply for Tender: {{ tender.title }}</h2>
+<h4>Apply for Tender: {{ tender.title }}</h4>
 
 <form method="POST">
     {% csrf_token %}
@@ -19,16 +13,10 @@
     <label>Completion Time (days):</label>
     <input type="number" name="completion_time" required><br><br>
 
-    <label>Proposal:</label>
+    <label>Our Expertise:</label>
     <textarea name="proposal" required></textarea><br><br>
-
-    <label>Experience (years):</label>
-    <input type="number" name="experience" required><br><br>
 
     <button type="submit">Submit Bid</button>
 </form>
+
 {% endblock %}
-
-
-
-

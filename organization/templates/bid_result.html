@@ -1,79 +1,91 @@
-{% extends "base.html" %}
+{% extends "organisation_base.html" %}
 
-{% block title %}Organisation Profile{% endblock %}
+{% block title %}Edit Organisation Profile{% endblock %}
 
-{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
+{% block dashboard_content %}
 
-{% block content %}
-<div class="container mt-5">
+<div class="container mt-4">
 
-    <!-- Tender Details -->
-    <div class="card shadow mb-4">
-        <div class="card-header bg-primary text-white">
-            <h4>Tender Details</h4>
-        </div>
-        <div class="card-body">
-            <h5>{{ tender.title }}</h5>
-            <p>{{ tender.description }}</p>
-            <p><strong>Budget:</strong> ₹{{ tender.budget }}</p>
-            <p><strong>Deadline:</strong> {{ tender.deadline }}</p>
-        </div>
-    </div>
+    <div class="card shadow p-4">
 
-    <!-- Bidding Results -->
-    <div class="card shadow">
-        <div class="card-header bg-success text-white">
-            <h4>Bidding Results</h4>
-        </div>
+        <h4 class="mb-3">Bid Result</h4>
 
-        <div class="card-body">
+        <hr>
 
-            {% if bids %}
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover text-center">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>#</th>
-                            <th>Vendor</th>
-                            <th>Company</th>
-                            <th>Bid Amount</th>
-                            <th>Proposal</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+        <!-- Tender Info -->
+        <h4>{{ tender.title }}</h4>
+        <p>{{ tender.description }}</p>
 
-                    <tbody>
-                        {% for bid in bids %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td>{{ bid.vendor.user.username }}</td>
-                            <td>{{ bid.vendor.company_name }}</td>
-                            <td>₹{{ bid.amount }}</td>
-                            <td>{{ bid.proposal }}</td>
+        <hr>
 
-                            <!-- Winner Logic -->
-                            <td>
-                                {% if bid == winning_bid %}
-                                    <span class="badge bg-success">Winner</span>
-                                {% else %}
-                                    <span class="badge bg-secondary">Lost</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
+        {% if winning_bid %}
 
-                </table>
+            <!-- WINNER SECTION -->
+            <div class="card p-3 mb-4 border-success">
+                <h4 class="text-success">🏆 Winning Vendor</h4>
+
+                <p><strong>Name:</strong> {{ winning_bid.vendor.user.username }}</p>
+                <p><strong>Email:</strong> {{ winning_bid.vendor.user.email }}</p>
+                <p><strong>Bid Amount:</strong> ₹{{ winning_bid.bid_price }}</p>
+
+                <!-- Complaint Button -->
+                <a href="{% url 'create_complaint' tender.id %}"
+                   class="btn btn-outline-danger btn-sm mt-2">
+                   ⚠ Raise Complaint
+                </a>
             </div>
 
-            {% else %}
-                <div class="alert alert-warning text-center">
-                    No bids submitted yet.
-                </div>
-            {% endif %}
+        {% else %}
 
-        </div>
+            <div class="alert alert-warning">
+                No bids submitted yet.
+            </div>
+
+        {% endif %}
+
+        <!-- ALL BIDS TABLE -->
+        <h4>All Bids</h4>
+
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>Vendor</th>
+                    <th>Email</th>
+                    <th>Bid Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for bid in bids %}
+                <tr>
+                    <td>{{ bid.vendor.user.username }}</td>
+                    <td>{{ bid.vendor.user.email }}</td>
+                    <td>₹{{ bid.bid_price }}</td>
+
+                    <td>
+                        {% if bid == winning_bid %}
+                            <span class="badge bg-success">Winner</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Lost</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No bids available</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    <a href="{% url 'organization_dashboard' %}" class="btn btn-secondary mt-3">
+    Back
+</a>
     </div>
+
 
 </div>
 

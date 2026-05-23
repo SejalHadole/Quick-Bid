@@ -28,11 +28,6 @@ class TenderForm(forms.ModelForm):
         required=False
     )
 
-    # ✅ NEW: PDF Upload Field
-    requirement_document = forms.FileField(
-        required=False
-    )
-
     state = forms.ChoiceField(choices=STATE_CHOICES, required=True)
 
     country = forms.CharField(
@@ -104,8 +99,7 @@ class TenderForm(forms.ModelForm):
         # ✅ Handle "Other" category
         if category == "OTHER":
             if not other_category:
-                raise forms.ValidationError("Please specify the other category.")
-            cleaned_data["category"] = other_category
+                self.add_error('other_category', "Please specify the other category.")
 
         # ✅ Opening date should be before submission deadline
         if opening and submission:
@@ -129,10 +123,10 @@ class TenderForm(forms.ModelForm):
 
         return cleaned_data
 
-        def clean_pincode(self):
-            pincode = self.cleaned_data.get("pincode")
+    def clean_pincode(self):
+        pincode = self.cleaned_data.get("pincode")
 
-            if not pincode.isdigit() or len(pincode) != 6:
-                raise forms.ValidationError("Enter a valid 6-digit pincode.")
+        if not pincode.isdigit() or len(pincode) != 6:
+            raise forms.ValidationError("Enter a valid 6-digit pincode.")
 
-            return pincode
+        return pincode

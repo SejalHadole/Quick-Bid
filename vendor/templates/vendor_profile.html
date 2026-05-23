@@ -1,88 +1,34 @@
-{% extends "base.html" %}
+{% extends "vendor_base.html" %}
 
-{% block title %}Vendor Dashboard{% endblock %}
+{% block vendor_content %}
 
-{% block navbar %}
-{% include 'vendor_navbar.html' %}
-{% endblock %}
+<h4 class="mb-4">Vendor Profile</h4>
 
-{% block content %}
+{% if not vendor.profile_completed %}
+<div class="alert alert-warning text-center">
+    Please complete your profile to access all features.
+</div>
+{% endif %}
 
-<div class="container mt-5">
+<div class="card p-4 shadow">
 
-    <!-- ✅ PROFILE WARNING MESSAGE -->
-    {% if not vendor.profile_completed %}
-    <div class="alert alert-warning text-center">
-        Please complete your profile to access all features.
-    </div>
-    {% endif %}
+<table class="table">
+    <tr><th>Email</th><td>{{ vendor.email }}</td></tr>
+    <tr><th>Name</th><td>{{ vendor.vendor_name }}</td></tr>
+    <tr><th>Company</th><td>{{ vendor.company_name }}</td></tr>
+    <tr><th>Phone</th><td>{{ vendor.phone }}</td></tr>
+    <tr><th>Experience</th><td>{{ vendor.experience_years }} Years</td></tr>
+    <tr><th>City</th><td>{{ vendor.city }}</td></tr>
+    <tr><th>State</th><td>{{ vendor.state }}</td></tr>
+    <tr><th>Address</th><td>{{ vendor.address }}</td></tr>
+</table>
 
-    <div class="card shadow-lg">
-        <div class="card-header bg-primary text-white text-center">
-            <h3>Vendor Profile</h3>
-        </div>
+<div class="text-center">
+    <a href="{% url 'edit_vendor_profile' %}" class="btn btn-warning">
+        Edit Profile
+    </a>
+</div>
 
-        <div class="card shadow p-4">
-
-            <h3 class="text-center mb-4">Vendor Profile</h3>
-
-            <table class="table table-bordered">
-
-                <tr>
-                    <th>Email</th>
-                    <td>{{ vendor.email }}</td>
-                </tr>
-
-                <tr>
-                    <th>Vendor Name</th>
-                    <td>{{ vendor.vendor_name }}</td>
-                </tr>
-
-                <tr>
-                    <th>Company Name</th>
-                    <td>{{ vendor.company_name }}</td>
-                </tr>
-
-                <tr>
-                    <th>Phone</th>
-                    <td>{{ vendor.phone }}</td>
-                </tr>
-
-                <tr>
-                    <th>Experience</th>
-                    <td>{{ vendor.experience_years }} Years</td>
-                </tr>
-
-                <tr>
-                    <th>Rating</th>
-                    <td>{{ vendor.rating }}</td>
-                </tr>
-
-                <tr>
-                    <th>City</th>
-                    <td>{{ vendor.city }}</td>
-                </tr>
-
-                <tr>
-                    <th>State</th>
-                    <td>{{ vendor.state }}</td>
-                </tr>
-
-                <tr>
-                    <th>Address</th>
-                    <td>{{ vendor.address }}</td>
-                </tr>
-
-            </table>
-
-            <div class="text-center">
-                <a href="{% url 'edit_vendor_profile' %}" class="btn btn-warning">
-                    Edit Profile
-                </a>
-            </div>
-
-        </div>
-    </div>
 </div>
 
 {% endblock %}

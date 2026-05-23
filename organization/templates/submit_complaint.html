@@ -1,0 +1,69 @@
+{% extends "organisation_base.html" %}
+
+{% block title %}Organisation Profile{% endblock %}
+
+{% block dashboard_content %}
+
+<h4>Submit Complaint</h4>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Complaint Type -->
+    <p>
+        {{ form.complaint_type.label_tag }}<br>
+        {{ form.complaint_type }}
+    </p>
+
+    <!-- Vendor -->
+    <p id="vendor-field">
+        {{ form.vendor.label_tag }}<br>
+        {{ form.vendor }}
+    </p>
+
+    <!-- Organisation -->
+    <p id="organisation-field">
+        {{ form.organisation.label_tag }}<br>
+        {{ form.organisation }}
+    </p>
+
+    <!-- Reason -->
+    <p>
+        {{ form.reason.label_tag }}<br>
+        {{ form.reason }}
+    </p>
+
+    <!-- Proof -->
+    <p>
+        {{ form.proof.label_tag }}<br>
+        {{ form.proof }}
+    </p>
+
+    <button type="submit">Submit Complaint</button>
+</form>
+
+<script>
+    const typeField = document.getElementById("id_complaint_type");
+    const vendorField = document.getElementById("vendor-field");
+    const organisationField = document.getElementById("organisation-field");
+
+    function toggleFields() {
+        if (typeField.value === "vendor") {
+            vendorField.style.display = "block";
+            organisationField.style.display = "none";
+        } else if (typeField.value === "organisation") {
+            vendorField.style.display = "none";
+            organisationField.style.display = "block";
+        } else {
+            vendorField.style.display = "none";
+            organisationField.style.display = "none";
+        }
+    }
+
+    typeField.addEventListener("change", toggleFields);
+
+    // Initial call
+    toggleFields();
+</script>
+
+{% endblock %}

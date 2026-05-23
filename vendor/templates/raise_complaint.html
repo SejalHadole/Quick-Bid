@@ -1,0 +1,24 @@
+{% extends "vendor_base.html" %}
+
+{% block vendor_content %}
+
+<h4>Raise Complaint</h4>
+
+<p><b>Tender:</b> {{ tender.title }}</p>
+<p><b>Organisation:</b> {{ tender.organisation.organisation_name }}</p>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Reason</label>
+    <textarea name="reason" class="form-control" required></textarea>
+    <br>
+
+    <label>Upload Proof (optional)</label>
+    <input type="file" name="proof" class="form-control">
+    <br>
+
+    <button type="submit" class="btn btn-danger">Submit Complaint</button>
+</form>
+
+{% endblock %}

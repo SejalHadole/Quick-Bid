@@ -1,45 +1,122 @@
-{% extends "base.html" %}
+{% extends "vendor_base.html" %}
 
 {% block title %}Vendor Dashboard{% endblock %}
 
-{% block navbar %}
-{% include 'vendor_navbar.html' %}
-{% endblock %}
+{% block vendor_content %}
 
-{% block content %}
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Vendor Dashboard</h4>
+    <span>Welcome, {{ request.user.username }}</span>
+</div>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- STATS CARDS -->
+<div class="row">
 
-<div class="container mt-5">
-
-    <div class="text-center mb-5">
-        <h1>Vendor Dashboard</h1>
-        <p>Welcome, {{ request.user.username }}</p>
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <h4>Total Bids</h4>
+            <p>{{ total_bids|default:"0" }}</p>
+        </div>
     </div>
 
-    <div class="row justify-content-center">
-
-        <div class="col-md-4">
-            <div class="card p-4 text-center shadow">
-                <h4>View Tenders</h4>
-                <a href="{% url 'tenders_list' %}" class="btn btn-primary mt-2">Go</a>
-            </div>
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <h4>Active Bids</h4>
+            <p>{{ active_bids|default:"0" }}</p>
         </div>
+    </div>
 
-        <div class="col-md-4">
-            <div class="card p-4 text-center shadow">
-                <h4>My Bids</h4>
-                <a href="{% url 'my_bids' %}" class="btn btn-success mt-2">Go</a>
-
-            </div>
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <h4>Won Tenders</h4>
+            <p>{{ won_bids|default:"0" }}</p>
         </div>
-        <div class="col-md-4">
-        <div class="card p-4 text-center shadow">
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <h4>Profile Status</h4>
+
+            {% if vendor.profile_completed %}
+                <span class="badge bg-success">Completed</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Incomplete</span>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="row mt-4">
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow text-center h-100">
+            <h4>Browse Tenders</h4>
+            <a href="{% url 'view_tenders' %}" class="btn mt-3" style="background-color:#780000; color:white;">
+                Go
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow text-center h-100">
+            <h4>My Bids</h4>
+            <a href="{% url 'my_bids' %}" class="btn mt-3" style="background-color:#003049; color:white;">
+                Go
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow text-center h-100">
             <h4>My Profile</h4>
-            <a href="{% url 'vendor_profile' %}" class="btn btn-info mt-2">Go</a>
+            <a href="{% url 'vendor_profile' %}" class="btn mt-3" style="background-color:#669BBC; color:white;">
+                Go
+            </a>
         </div>
-
     </div>
+
+</div>
+
+<!-- OPTIONAL: RECENT BIDS -->
+<div class="card mt-4 p-3 shadow">
+
+    <h4 class="mb-3">Recent Bids</h4>
+
+    <table class="table">
+        <tr>
+            <th>Tender</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+
+        {% for bid in recent_bids %}   
+        <tr>
+            <td>{{ bid.tender.title }}</td>
+            <td>₹{{ bid.bid_price }}</td>
+
+            <td>
+                {% if bid.bid_status == "WINNER" %}
+                    <span class="badge bg-success">Winner</span>
+
+                {% elif bid.bid_status == "REJECTED" %}
+                    <span class="badge bg-danger">Rejected</span>
+
+                {% else %}
+                    <span class="badge bg-warning">Pending</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No recent bids</td>
+        </tr>
+        {% endfor %}
+
+    </table>
 
 </div>
 

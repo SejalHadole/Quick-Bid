@@ -1,23 +1,14 @@
-{% extends "base.html" %}
+{% extends "organisation_base.html" %}
 
-{% block title %}Organisation Profile{% endblock %}
+{% block title %}Tenders{% endblock %}
 
-{% block navbar %}
-{% if request.user.role == 'organization' %}
-   {% include 'organisation_navbar.html' %}
-{% elif request.user.role == 'vendor' %}
-    {% include 'vendor_navbar.html' %}
-{% endif %}
-{% endblock %}
-
-{% block content %}
-
+{% block dashboard_content %}
 
 <div class="container mt-5">
 
     <div class="container mt-3">
 
-    <h5>Filter by Category</h5>
+    <h4>Filter by Category</h4>
 
     <!-- ALL -->
     <a href="{% url 'tenders_list' %}"
@@ -36,33 +27,34 @@
 </div>
 
 <hr>
-    <h2 class="text-center mb-4">Available Tenders</h2>
+    <h4 class="text-center mb-4">Available Tenders</h4>
 
     <div class="row">
 
         {% for tender in tenders %}
         <div class="col-md-4 mb-4">
 
-            <div class="card shadow h-100">
+            <div class="tender-card shadow h-100 p-3">
 
                 <div class="card-body">
 
-                    <h5 class="card-title">{{ tender.title }}</h5>
+                    <h4 class="card-title">{{ tender.title }}</h4>
 
                     <p class="card-text">
                         {{ tender.description|truncatewords:15 }}
                     </p>
 
-                    <p><strong>💰 Budget:</strong> ₹{{ tender.estimated_budget }}</p>
-                    <p><strong>📍 Location:</strong> {{ tender.delivery_location }}</p>
-                    <p><strong>📦 Quantity:</strong> {{ tender.quantity }}</p>
-                    <p><strong>⏳ Deadline:</strong> {{ tender.submission_deadline }}</p>
+                    <p>💰 Category: {{ tender.category }}</p>
+                    <p>📦 Quantity: {{ tender.quantity }}</p>
+                    <p>⏳ Deadline: {{ tender.submission_deadline }}</p>
 
                     <!-- Status Badge -->
                     {% if tender.status == "OPEN" %}
                         <span class="badge bg-success">Open</span>
-                    {% else %}
+                    {% elif tender.status == "CLOSED" %}
                         <span class="badge bg-danger">Closed</span>
+                    {% elif tender.status == "AWARDED" %}
+                        <span class="badge bg-success">Awarded</span>
                     {% endif %}
 
                 </div>
@@ -74,13 +66,45 @@
                             <a href="{% url 'tender_detail' tender.id %}" class="btn btn-info">
                                 View Details
                             </a>
-                        {% else %}
+                        {% elif tender.status == "CLOSED" %}
                             <button class="btn btn-secondary" disabled>
                                 Closed
+                            </button>
+
+                        {% elif tender.status == "AWARDED" %}
+                            <button class="btn btn-secondary" disabled>
+                                Awarded
                             </button>
                         {% endif %}
 
                     </div>
+                {% endif %}
+
+                {% if tender.bid_count == 0 and tender.status == "CANCELLED" %}
+                    <span class="badge bg-danger m-2">No Bids Received </span> <br>
+
+                                <!-- Extend Button -->
+                                <button onclick="toggleForm({{ tender.id }})" class="btn btn-warning">
+                                    Extend Deadline
+                                </button>
+
+                                <!-- Hidden Form -->
+                                <form method="POST" action="{% url 'extend_deadline' tender.id %}"
+                                      id="form-{{ tender.id }}" style="display:none;" class="mt-3">
+
+                                    {% csrf_token %}
+
+                                    <input type="datetime-local" name="deadline" class="form-control mb-2" required>
+
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        Save New Deadline
+                                    </button>
+
+                                </form>
+
+
+                {% elif tender.status == "AWARDED" %}
+                        <a href="{% url 'bid_result' tender.id %}" class="btn btn-info m-2"> See winner </a>
                 {% endif %}
 
             </div>
@@ -94,5 +118,17 @@
     </div>
 
 </div>
+
+<script>
+function toggleForm(tenderId) {
+    let form = document.getElementById("form-" + tenderId);
+
+    if (form.style.display === "none") {
+        form.style.display = "block";
+    } else {
+        form.style.display = "none";
+    }
+}
+</script>
 
 {% endblock %}

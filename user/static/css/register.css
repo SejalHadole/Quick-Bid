@@ -1,0 +1,43 @@
+/* REGISTER SECTION BACKGROUND */
+.register-section {
+    min-height: 90vh;
+    background: url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c");
+    background-size: cover;
+    background-position: center;
+}
+
+/* CARD */
+.register-card {
+    background: #fdf0d5;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* FORM INPUTS */
+.register-card input,
+.register-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+.btn-primary {
+    background-color: #780000;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #5c0000;
+}
+
+/* TEXT LINKS */
+a {
+    color: #003049;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #780000;
+}

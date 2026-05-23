@@ -4,7 +4,188 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="92b067f8-9f4f-46f3-af92-22d47dd21cc8" name="Changes" comment="" />
+    <list default="true" id="92b067f8-9f4f-46f3-af92-22d47dd21cc8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/controller/migrations/0002_complaint_unique_user_vendor_complaint_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/templates/complaint_detail.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/templates/controller_base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/complaints/cv.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/complaints/cv_mc7CCng.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/DFD_vdAbhzs.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/Diksha_Jangid_Resume_26.3.26.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/_OceanofPDF.com_The_Hating_Game_-_Sally_Thorne.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/_OceanofPDF_af0aol5.com_The_Hating_Game_-_Sally_Thorne.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_4fRi1Pl.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_83jF44u.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_QDvUO6K.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_RJe8Jte.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_RXJqKFz.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_frqWMlL.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_mFCqwXI.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/tender_documents/cv_xLs0Ss6.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/organization/migrations/0004_alter_organisation_phone.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/organization/templates/organisation_base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/organization/templates/submit_complaint.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/controller.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/dashboard.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tendor/migrations/0009_alter_tender_pincode.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/user/static/image/heroSectionImage.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/vendor/migrations/0005_alter_vendor_experience_years_alter_vendor_phone.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/vendor/templates/vendor_base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/quickbid.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/quickbid.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/quickbid.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/.idea/workspace.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/QuickBid/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/middleware.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/QuickBid/asgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/QuickBid/settings.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/QuickBid/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/QuickBid/wsgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/user/static/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/migrations/0001_initial.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/templates/complaint_detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/templates/controller_dashboard.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/templates/create_complaint.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/controller/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/db.sqlite3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/manage.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/media/complaints/Sejalphoto.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/media/complaints/Sejalphoto_2jTOI5B.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/media/complaints/Sejalphoto_2n3pdqQ.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/media/complaints/Sejalphoto_qXpM5M4.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/media/tender_documents/Ishwar_Solanke_8308931502.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/forms.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/migrations/0002_organisation_profile_completed.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/migrations/0003_remove_organisation_email.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/static/css/dashboard.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/templates/bid_result.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/templates/edit_profile.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/templates/organisation_navbar.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/templates/organization_dashboard.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/templates/profile.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/organization/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/forms.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0002_alter_tender_status.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0003_alter_tender_status.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0004_delete_bidevaluation.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0005_remove_tender_estimated_budget_and_more.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0006_alter_tender_category.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0007_tender_requirement_document.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/0008_rename_delivery_location_tender_street_tender_city_and_more.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/services.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/templates/create_tender.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/templates/tender_detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/templates/tenders_list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/tendor/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/decorators.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/forms.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/static/css/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/templates/base.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/templates/home.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/templates/login.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/templates/registration.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/user/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/decorators.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/forms.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/migrations/0002_vendor_profile_completed.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/migrations/0003_alter_vendor_experience_years.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/migrations/0004_alter_vendor_experience_years.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/apply_bid.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/change_password.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/edit_vendor_profile.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/my_bids.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/vendor_dashboard.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/vendor_navbar.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/vendor_profile.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/templates/view_tenders.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/PycharmProjects/QuickBid-main/vendor/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/QuickBid/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/QuickBid/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/templates/controller_dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/controller/templates/controller_dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/organization/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/organization/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/static/css/dashboard.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/templates/bid_result.html" beforeDir="false" afterPath="$PROJECT_DIR$/organization/templates/bid_result.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/templates/edit_profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/organization/templates/edit_profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/templates/organisation_navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/organization/templates/organisation_navbar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/templates/organization_dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/organization/templates/organization_dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/organization/templates/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/organization/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/organization/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/organization/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/templates/create_tender.html" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/templates/create_tender.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/templates/tenders_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/templates/tenders_list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tendor/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/tendor/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/user/static/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/user/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/user/templates/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/user/templates/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/templates/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/user/templates/registration.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/user/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/apply_bid.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/apply_bid.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/change_password.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/change_password.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/edit_vendor_profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/edit_vendor_profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/my_bids.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/my_bids.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/vendor_dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/vendor_dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/vendor_navbar.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/vendor_profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/vendor_profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/templates/view_tenders.html" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/templates/view_tenders.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/vendor/views.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,13 +194,16 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Python Script" />
         <option value="HTML File" />
+        <option value="Python Script" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
@@ -32,28 +216,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/dell/PycharmProjects/QuickBid/vendor/templates&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "DefaultHtmlFileTemplate": "HTML File",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "D:/QuickBid_completed/QuickBid_updated"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\dell\PycharmProjects\QuickBid_updated\user\static\image" />
+      <recent name="C:\Users\This PC\PycharmProjects\QuickBid_updated" />
+      <recent name="C:\Users\dell\PycharmProjects\QuickBid\controller\templates" />
       <recent name="C:\Users\dell\PycharmProjects\QuickBid\vendor\templates" />
       <recent name="C:\Users\dell\PycharmProjects\QuickBid\QuickBid" />
-      <recent name="C:\Users\dell\PycharmProjects\QuickBid\user" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\dell\PycharmProjects\QuickBid7\QuickBid\static\css" />
+      <recent name="C:\Users\dell\PycharmProjects\QuickBid7\QuickBid" />
       <recent name="C:\Users\dell\PycharmProjects\QuickBid\tendor\templates" />
       <recent name="C:\Users\dell\PycharmProjects\QuickBid\vendor\templates" />
       <recent name="C:\Users\dell\PycharmProjects\QuickBid\organization\templates" />
-      <recent name="C:\Users\dell\PycharmProjects\QuickBid" />
-      <recent name="C:\Users\dell\PycharmProjects\QuickBid\QuickBid\QuickBid" />
     </key>
   </component>
   <component name="SharedIndexes">

@@ -1,71 +1,88 @@
-{% extends "base.html" %}
-{% load static %}
+{% extends "organisation_base.html" %}
 
 {% block title %}Organisation Dashboard{% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{% static '/css/dashboard.css' %}">
-{% endblock %}
+{% block dashboard_content %}
 
-{% block navbar %}
-{% include 'organisation_navbar.html' %}
-{% endblock %}
+<!-- MAIN CONTENT -->
+    <div class="main-content">
 
-{% block content %}
-
-<div class="container mt-4">
-
-<h1>Organisation Dashboard</h1>
-
-<div class="cards">
-
-    <div class="card">
-        <h3>Total Tenders</h3>
-        <h2>{{ total_tenders }}</h2>
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h4>Organisation Dashboard</h4>
+            <span>Welcome, {{ request.user.username }}</span>
         </div>
 
-        <div class="card">
-        <h3>Open Tenders</h3>
-        <h2>{{ open_tenders }}</h2>
+        <!-- STATS -->
+        <div class="row mt-4">
+
+            <div class="col-md-3">
+                <div class="card">
+                    <h4>Total Tenders</h4>
+                    <p>{{ total_tenders }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <h4>Active Tenders</h4>
+                    <p>{{ open_tenders }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <h4>Closed Tenders</h4>
+                    <p>{{ closed_tenders }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <h4>Awarded Tenders</h4>
+                    <p>{{ awarded_tenders }}</p>
+                </div>
+            </div>
+
         </div>
 
-        <div class="card">
-        <h3>Closed Tenders</h3>
-        <h2>{{ closed_tenders }}</h2>
+        <!-- RECENT TENDERS -->
+        <div class="card mt-4 p-3">
+            <h4>Recent Tenders</h4>
+            <table class="table">
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Deadline</th>
+                </tr>
+
+              {% for tender in recent_tenders %}
+    <tr>
+        <td>{{ tender.title }}</td>
+
+        <td>
+            {% if tender.status == "OPEN" %}
+                <span class="badge bg-success">Open</span>
+            {% elif tender.status == "CLOSED" %}
+                <span class="badge bg-danger">Closed</span>
+            {% elif tender.status == "AWARDED" %}
+                <span class="badge bg-primary">Awarded</span>
+            {% elif tender.status == "CANCELLED" %}
+                <span class="badge bg-danger">Cancelled</span>
+            {% endif %}
+        </td>
+
+        <td>{{ tender.submission_deadline }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No tenders yet</td>
+    </tr>
+    {% endfor %}
+
+            </table>
         </div>
 
-        <div class="card">
-        <h3>Awarded Tenders</h3>
-        <h2>{{ awarded_tenders }}</h2>
-        </div>
     </div>
-
-<h2 style="margin-top:40px;">Recent Complaints</h2>
-
-<table class="table table-bordered">
-
-<tr>
-<th>Complaint</th>
-<th>Status</th>
-</tr>
-
-{% for complaint in complaints %}
-
-<tr>
-<td>{{ complaint.complaint_text }}</td>
-<td>{{ complaint.status }}</td>
-</tr>
-
-{% empty %}
-
-<tr>
-<td colspan="2">No complaints found</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-</div>
 
 {% endblock %}

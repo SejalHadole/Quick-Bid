@@ -1,0 +1,53 @@
+{% extends "vendor_base.html" %}
+
+{% block title %}Vendor Dashboard{% endblock %}
+
+{% block vendor_content %}
+
+<h4 class="mb-4">{{ tender.title }}</h4>
+
+<div class="card p-4">
+
+    <h4>📄 Basic Information</h4>
+    <hr>
+    <p><b>Description:</b> {{ tender.description }}</p>
+    <p><b>Category:</b> {{ tender.category }}</p>
+
+    {% if tender.other_category %}
+        <p><b>Other Category:</b> {{ tender.other_category }}</p>
+    {% endif %}
+
+    <p><b>Quantity Required:</b> {{ tender.quantity }}</p>
+
+    {% if tender.requirement_document %}
+        <p><b>Requirement Document:</b>
+            <a href="{{ tender.requirement_document.url }}">View</a>
+        </p>
+    {% endif %}
+
+    <br>
+
+    <h4>📍 Delivery Location</h4>
+    <hr>
+    <p>
+        {{ tender.street }}, {{ tender.town }},
+        {{ tender.city }}, {{ tender.state }},
+        {{ tender.country }} - {{ tender.pincode }}
+    </p>
+
+    <br>
+
+    <h4>📅 Tender Timeline</h4>
+    <hr>
+    <p><b>Tender Open Date:</b> {{ tender.tender_open_date }}</p>
+    <p><b>Bid Submission Deadline:</b> {{ tender.submission_deadline }}</p>
+    <p><b>Expected Delivery:</b> {{ tender.expected_delivery }}</p>
+
+</div>
+
+<br>
+<a href="{% url 'apply_bid' tender.id %}" class="btn btn-success">
+    Apply Bid
+</a>
+
+{% endblock %}

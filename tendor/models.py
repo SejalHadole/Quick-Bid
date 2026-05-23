@@ -54,8 +54,14 @@ class Tender(models.Model):
         max_length=200,
         choices=CATEGORY_CHOICES
     )
+    other_category = models.CharField(
+        max_length=200,
+        null=True,
+        blank=True
+    )
 
-    quantity = models.IntegerField(null=True)
+
+    quantity = models.IntegerField(null=True, blank=True)
 
     requirement_document = models.FileField(
         upload_to='tender_documents/',
@@ -94,7 +100,7 @@ class Tender(models.Model):
     def is_expired(self):
         return self.submission_deadline < now()
 
-    def __str__(self):
+    def _str_(self):
         return self.title
 
 
@@ -125,7 +131,7 @@ class Bid(models.Model):
 
     proposal_description = models.TextField()
 
-    experience_years = models.IntegerField()
+    experience_years = models.CharField(max_length=50, null=True, blank=True)
 
     bid_status = models.CharField(
         max_length=15,
@@ -135,7 +141,7 @@ class Bid(models.Model):
 
     submitted_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def _str_(self):
         return f"{self.vendor} - {self.tender}"
 
 
@@ -163,5 +169,5 @@ class TenderAward(models.Model):
 
     awarded_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def _str_(self):
         return f"Award for {self.tender}"

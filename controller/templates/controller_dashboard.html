@@ -1,10 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Controller </title>
-</head>
-<body>
+{% extends "controller_base.html" %}
+{% block content %}
 
-</body>
-</html>
+<div class="container mt-4">
+
+<h2>{{ request.user.controller.controller_type }} Controller Dashboard </h2>
+    <span>Welcome, {{ request.user.username }}</span>
+
+<table class="table table-hover shadow">
+
+<thead class="table-dark">
+<tr>
+    <th>Complained By</th>
+    <th>Against type</th>
+    <th>Against Name</th>
+    <th>Reason</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for c in complaints %}
+<tr class="{% if c.total_complaints >= 3 %}table-danger{% endif %}">
+
+<td>{{ c.user.username }}</td>
+
+<td>{{ c.complaint_type }}</td>
+
+<td>
+{% if c.vendor %}
+    {{ c.vendor.company_name }}
+{% else %}
+    {{ c.organisation.organisation_name }}
+{% endif %}
+</td>
+
+<td>{{ c.reason|truncatewords:5 }}</td>
+
+<td>
+    {% if c.total_complaints >= 3 %}
+        <span class="badge bg-danger">Blocked</span>
+    {% else %}
+        <span class="badge bg-success">Active</span>
+    {% endif %}
+</td>
+
+<td>
+    <a href="{% url 'complaint_detail' c.id %}" class="btn btn-primary btn-sm">
+        View
+    </a>
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

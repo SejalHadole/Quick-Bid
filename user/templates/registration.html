@@ -1,32 +1,88 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %}
+{% block title %}Register | QuickBid{% endblock %}
 
-Register
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
 {% endblock %}
 
 {% block content %}
 
-<h2>User Registration</h2>
+<section class="register-section d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center">
 
-<form method="POST">
+            <!-- LEFT SIDE -->
+            <div class="col-md-6 text-white">
+                <h2 class="fw-bold">Join QuickBid</h2>
+                <p class="lead">
+                    Create your account and start managing tenders or bidding instantly.
+                </p>
+                <ul>
+                    <li>✔ Easy tender creation</li>
+                    <li>✔ Transparent bidding system</li>
+                    <li>✔ Complaint & security system</li>
+                </ul>
+            </div>
 
-{% csrf_token %}
+            <!-- RIGHT SIDE FORM -->
+            <div class="col-md-6">
+                <div class="register-card p-4">
 
-{{ form.as_p }}
+                    <h3 class="mb-3 text-center">Create Account</h3>
 
-<button type="submit" class="btn btn-success">
-Register
-</button>
+                    <form method="POST">
+                        {% csrf_token %}
 
-</form>
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                {{ form.errors }}
+                            </div>
+                        {% endif %}
 
-<p class="mt-3">
-Already have account ?
-<a href="{% url 'login' %}">
-Login
-</a>
-</p>
+                        <div class="mb-3">
+                            <label>Username</label>
+                            {{ form.username }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Email</label>
+                            {{ form.email }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Password</label>
+                            {{ form.password1 }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Confirm Password</label>
+                            {{ form.password2 }}
+                        </div>
+
+                        <!-- ROLE SELECTION -->
+                        <div class="mb-3">
+                            <label>Select Role</label>
+                            {{ form.role }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Register
+                        </button>
+
+                        <p class="mt-3 text-center">
+                            Already have an account?
+                            <a href="{% url 'home' %}#login-section">Login</a>
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 {% endblock %}

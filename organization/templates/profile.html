@@ -1,15 +1,24 @@
-{% extends "base.html" %}
+{% extends "organisation_base.html" %}
 
 {% block title %}Organisation Profile{% endblock %}
-{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
 
-{% block content %}
-<h2>Organisation Profile</h2>
+{% block dashboard_content %}
 
-<p><strong>Name:</strong> {{ organisation.organisation_name }}</p>
-<p><strong>Organisation Type:</strong> {{ organisation.organisation_type }}</p>
-<p><strong>Phone:</strong> {{ organisation.phone }}</p>
-<p><strong>State:</strong> {{ organisation.state }}</p>
-<p><strong>Department:</strong> {{ organisation.department }}</p>
+<div class="topbar">
+    <h4>Organisation Profile</h4>
+    <a href="{% url 'edit_organisation_profile' %}" class="btn btn-primary">
+        Edit Profile
+    </a>
+</div>
+
+<div class="card mt-4 p-4">
+
+    <p><strong>Name:</strong> {{ organisation.organisation_name }}</p>
+    <p><strong>Organisation Type:</strong> {{ organisation.organisation_type }}</p>
+    <p><strong>Phone:</strong> {{ organisation.phone }}</p>
+    <p><strong>State:</strong> {{ organisation.state }}</p>
+    <p><strong>Department:</strong> {{ organisation.department }}</p>
+
+</div>
 
 {% endblock %}

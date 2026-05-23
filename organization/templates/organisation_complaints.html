@@ -1,0 +1,43 @@
+{% extends "organisation_base.html" %}
+
+{% block title %}Organisation Complaints{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="topbar">
+
+<h4>Vendor Complaints</h4>
+</div>
+
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Tender</th>
+        <th>Reason</th>
+        <th>Proof</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.user.username }}</td>
+        <td>{{ c.tender.title }}</td>
+        <td>{{ c.reason }}</td>
+        <td>
+    {% if c.proof %}
+        <a href="{{ c.proof.url }}" class="badge bg-success text-decoration-none">
+            View
+        </a>
+    {% else %}
+        <span class="badge bg-secondary">No proof</span>
+    {% endif %}
+</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No complaints yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

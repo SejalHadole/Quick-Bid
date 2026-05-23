@@ -1,16 +1,28 @@
-{% extends "base.html" %}
+{% extends "organisation_base.html" %}
 
-{% block title %}Organisation Profile{% endblock %}
+{% block title %}Edit Organisation Profile{% endblock %}
 
-{% block navbar %} {% include 'organisation_navbar.html' %} {% endblock %}
+{% block dashboard_content %}
 
-{% block content %}
-<h2>Edit Organisation Profile</h2>
+<div class="topbar">
+    <h4>Edit Profile</h4>
+</div>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save</button>
-</form>
+<div class="card mt-4 p-4">
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a href="{% url 'organisation_profile' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+
+</div>
 
 {% endblock %}
